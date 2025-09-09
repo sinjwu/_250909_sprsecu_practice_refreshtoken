@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+jwt:
+  secret: "myVeryLongSecretKeyForJWTTokenGeneration123456789"
+  access-token-expiration: 60   # 1? (????)
+  refresh-token-expiration: 300 # 5? (????)
+
+logging:
+  level:
+    com.example._250909_sprsecu_practice_refreshtoken: DEBUG
