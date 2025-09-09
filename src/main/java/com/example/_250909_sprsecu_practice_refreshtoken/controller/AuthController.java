@@ -45,7 +45,7 @@ public class AuthController {
     @PostMapping("/refresh")
     public ResponseEntity<TokenResponse> refresh(@RequestBody RefreshRequest request) {
         try {
-            RefreshToken refreshToken = refreshTokenService.validateRefreshToken(request.getRefreshToken())
+            RefreshToken refreshToken = refreshTokenService.validateRefreshToken(request.getRefreshToken());
             Optional<User> optionalUser = userRepository.findById(refreshToken.getUserId());
 
             if(optionalUser.isEmpty()) {
